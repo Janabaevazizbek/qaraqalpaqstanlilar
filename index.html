@@ -6,103 +6,257 @@
     <title>Qaraqalpaqstanlılar — Tulǵalar enciklopediyası</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <style>
-        :root {
-            --text-dark: #2d3436;
-            --text-light: #636e72;
-            --accent: #0984e3;
-            --bg-body: #ffffff;
-            --bg-card: #f9f9f9;
-            --wiki-color: #00b894;
-        }
-
+        :root { --text-dark: #2d3436; --text-light: #636e72; --accent: #0984e3; --bg-body: #ffffff; --bg-card: #f9f9f9; --wiki-color: #00b894; }
         body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg-body); color: var(--text-dark); margin: 0; line-height: 1.6; }
-        
-        header { padding: 50px 20px; text-align: center; border-bottom: 1px solid #eee; background: #fafafa; }
-        header h1 { font-size: 36px; font-weight: 800; margin: 0; letter-spacing: -1px; color: var(--accent); }
-        header p { color: var(--text-light); font-size: 16px; margin-top: 10px; }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
-
-        /* Izlew (Search) Bólimi */
+        header { padding: 40px 20px; text-align: center; border-bottom: 1px solid #eee; background: #fafafa; }
+        header h1 { font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -1px; color: var(--accent); }
+        header p { color: var(--text-light); font-size: 15px; margin-top: 8px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; }
         .search-container { max-width: 600px; margin: -25px auto 40px; position: relative; }
-        .search-container input { width: 100%; padding: 16px 20px 16px 50px; border-radius: 30px; border: 1px solid #e0e0e0; font-size: 16px; outline: none; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: all 0.3s; box-sizing: border-box; }
-        .search-container input:focus { border-color: var(--accent); box-shadow: 0 5px 20px rgba(9, 132, 227, 0.2); }
-        .search-container i { position: absolute; left: 20px; top: 18px; color: #aaa; font-size: 18px; }
-
-        /* Kategoriyalar */
-        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .search-container input { width: 100%; padding: 15px 20px 15px 50px; border-radius: 30px; border: 1px solid #e0e0e0; font-size: 15px; outline: none; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: all 0.3s; box-sizing: border-box; }
+        .search-container input:focus { border-color: var(--accent); }
+        .search-container i { position: absolute; left: 20px; top: 18px; color: #aaa; font-size: 16px; }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
         .cat-card { background: var(--bg-card); padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent; }
-        .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-        .cat-card i { font-size: 24px; color: var(--accent); margin-bottom: 8px; }
-        .cat-card span { display: block; font-weight: 600; font-size: 13px; }
         .cat-card.active { background: var(--accent); color: white; }
+        .cat-card i { font-size: 20px; margin-bottom: 8px; color: inherit; }
         .cat-card.active i { color: white; }
-
-        /* Alfavit Paneli */
-        .alphabet-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; padding: 10px; border-top: 1px solid #eee; padding-top: 25px; }
-        .letter { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f0f0f0; cursor: pointer; font-size: 14px; font-weight: bold; transition: 0.2s; color: #555; }
-        .letter:hover, .letter.active { background: var(--text-dark); color: white; }
-
-        /* Adamlar Dizimi */
-        .people-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .person-card { display: flex; align-items: center; padding: 15px; background: white; border: 1px solid #eee; border-radius: 12px; transition: 0.3s; }
-        .person-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: #ddd; }
-        .avatar { width: 60px; height: 60px; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 24px; margin-right: 15px; flex-shrink: 0; }
-        .info h3 { margin: 0 0 5px 0; font-size: 16px; color: var(--text-dark); }
-        .info p { margin: 0; color: var(--text-light); font-size: 13px; line-height: 1.4; }
-        
-        .btn-wiki { display: inline-flex; align-items: center; text-decoration: none; color: white; background: var(--wiki-color); padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; margin-top: 8px; transition: 0.2s; }
-        .btn-wiki:hover { opacity: 0.9; }
+        .alphabet-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+        .letter { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f0f0f0; cursor: pointer; font-size: 13px; font-weight: bold; color: #555; }
+        .letter.active { background: var(--text-dark); color: white; }
+        .people-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .person-card { display: flex; align-items: flex-start; padding: 15px; background: white; border: 1px solid #eee; border-radius: 12px; transition: 0.3s; }
+        .person-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .avatar { width: 70px; height: 70px; border-radius: 8px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 24px; margin-right: 15px; flex-shrink: 0; object-fit: cover; }
+        .info { flex: 1; }
+        .info h3 { margin: 0 0 5px 0; font-size: 16px; }
+        .info p { margin: 0; color: var(--text-light); font-size: 12.5px; line-height: 1.4; }
+        .btn-wiki { display: inline-flex; align-items: center; text-decoration: none; color: white; background: var(--wiki-color); padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; margin-top: 8px; }
         .btn-missing { background: #e17055; }
-
-        /* Maǵlıwmat tabılmasa */
-        .no-results { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-light); font-size: 16px; }
-
-        footer { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-light); }
+        footer { text-align: center; padding: 40px; color: var(--text-light); font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
     </style>
 </head>
 <body>
 
 <header>
     <h1>Qaraqalpaqstanlılar</h1>
-    <p>El tanıǵan tulǵalardıń cifrlı maǵlıwmatlar bazası</p>
+    <p>El tanıǵan tulǵalardıń sanlı enciklopediyası</p>
 </header>
 
 <div class="container">
     <div class="search-container">
         <i class="fas fa-search"></i>
-        <input type="text" id="search-input" placeholder="Tulǵanıń atın yamasa familiyasın izleń...">
+        <input type="text" id="search-input" placeholder="Tulǵanı izleń...">
     </div>
 
     <div class="category-grid" id="cat-grid">
-        <div class="cat-card active" data-cat="all"><i class="fas fa-users"></i><span>Hámme</span></div>
-        <div class="cat-card" data-cat="literature"><i class="fas fa-pen-nib"></i><span>Ádebiyat</span></div>
-        <div class="cat-card" data-cat="art"><i class="fas fa-palette"></i><span>Mádeniyat</span></div>
-        <div class="cat-card" data-cat="science"><i class="fas fa-flask"></i><span>Ilim</span></div>
-        <div class="cat-card" data-cat="sport"><i class="fas fa-medal"></i><span>Sport</span></div>
-        <div class="cat-card" data-cat="history"><i class="fas fa-landmark"></i><span>Tariyx hám Jámiyet</span></div>
+        <div class="cat-card active" data-cat="all"><i class="fas fa-users"></i><br><span>Hámme</span></div>
+        <div class="cat-card" data-cat="literature"><i class="fas fa-pen-nib"></i><br><span>Ádebiyat</span></div>
+        <div class="cat-card" data-cat="art"><i class="fas fa-palette"></i><br><span>Mádeniyat</span></div>
+        <div class="cat-card" data-cat="science"><i class="fas fa-flask"></i><br><span>Ilim</span></div>
+        <div class="cat-card" data-cat="sport"><i class="fas fa-medal"></i><br><span>Sport</span></div>
+        <div class="cat-card" data-cat="history"><i class="fas fa-landmark"></i><br><span>Jámiyet</span></div>
     </div>
 
     <div class="alphabet-filter" id="alphabet"></div>
-
     <div class="people-list" id="people-container"></div>
 </div>
 
-<footer>
-    Joybar avtorı: <b>Jańabaev Azizbek</b> | 2026<br>
-    Maǵlıwmatlar <b>Qaraqalpaqsha Wikipedia</b>nı rawajlandırıw ushın qollanıladı.
-</footer>
+<footer>Joybar avtorı: <b>Jańabaev Azizbek</b> | 2026</footer>
 
 <script>
-    // Maǵlıwmatlar bazası (Úlgi)
+    // Qaraqalpaqstan Jazıwshılar awqamı aǵzaları dizimi (Súwretleri menen)
     const people = [
-        { name: "Berdaq Ǵárǵabay ulı", cat: "literature", letter: "B", bio: "Klassik shayırı, qaraqalpaq ádebiyatınıń tiykarshısı.", wiki: "https://kaa.wikipedia.org/wiki/Berdaq" },
-        { name: "Ibrayım Yusupov", cat: "literature", letter: "I", bio: "Ózbekstan hám Qaraqalpaqstan shayırı.", wiki: "https://kaa.wikipedia.org/wiki/Ibrayım_Yusupov" },
-        { name: "Tólepbergen Qayıpbergenov", cat: "literature", letter: "T", bio: "Qaraqalpaqstan xalıq jazıwshısı.", wiki: "https://kaa.wikipedia.org/wiki/Tólepbergen_Qayıpbergenov" },
-        { name: "Allayar Dosnazarov", cat: "history", letter: "A", bio: "Mámleketlik ǵayratker.", wiki: "https://kaa.wikipedia.org/wiki/Allayar_Dosnazarov" },
-        { name: "Igor Savickiy", cat: "art", letter: "I", bio: "Muzey tiykarshısı, xudojnik hám restavrator.", wiki: "https://kaa.wikipedia.org/wiki/Igor_Savickiy" },
-        { name: "Polat Aytmuratov", cat: "history", letter: "P", bio: "Belgili jámiyetlik isker (qaytıs bolǵan waqtı: 2024-jıl 23-yanvar).", wiki: "https://kaa.wikipedia.org/wiki/Polat_Aytmuratov" },
-        { name: "Baxtıyar Nurullaev", cat: "sport", letter: "B", bio: "Sport sheberi, belgili palwan.", wiki: "" }
+        { name: "Abat Áliev", cat: "literature", letter: "A", bio: "1930-2012. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Abat_Áliev", image: "" },
+        { name: "Abbaz Dabılov", cat: "literature", letter: "A", bio: "1898-1970. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Abbaz_Dabılov", image: "" },
+        { name: "Abdulqasım Qudabaev", cat: "literature", letter: "A", bio: "1952-2006. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Abdulqasım_Qudabaev", image: "" },
+        { name: "Abdulla Axmedov", cat: "literature", letter: "A", bio: "1942-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Abdulla_Axmedov", image: "" },
+        { name: "Abdulla Sadıqov", cat: "literature", letter: "A", bio: "1946-2001. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Abdulla_Sadıqov", image: "" },
+        { name: "Allabergen Xudaybergenov", cat: "literature", letter: "A", bio: "1941-1993. Ádebiyatshı, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Allabergen_Xudaybergenov", image: "" },
+        { name: "Allanazar Ábdiev", cat: "literature", letter: "A", bio: "1963-. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Allanazar_Ábdiev", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Allanazar_Ábdiev.jpg" },
+        { name: "Allayar Darmenov", cat: "literature", letter: "A", bio: "1997-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Allayar_Darmenov", image: "" },
+        { name: "Alpısbay Sultanov", cat: "literature", letter: "A", bio: "1947-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Alpısbay_Sultanov", image: "https://upload.wikimedia.org/wikipedia/commons/5/53/Alpısbay_Sultanov.jpg" },
+        { name: "Artıq Shamuratov", cat: "literature", letter: "A", bio: "1915-1942. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Artıq_Shamuratov", image: "" },
+        { name: "Asan Begimov", cat: "literature", letter: "A", bio: "1907-1958. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Asan_Begimov", image: "" },
+        { name: "Ataǵulla Satbaev", cat: "literature", letter: "A", bio: "1995-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ataǵulla_Satbaev", image: "" },
+        { name: "Axmet Aqnazarov", cat: "literature", letter: "A", bio: "1948-2020. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Axmet_Aqnazarov", image: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Axmet_Aqnazarov.jpg" },
+        { name: "Aydos Muhammediyarov", cat: "literature", letter: "A", bio: "1997-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Aydos_Muhammediyarov", image: "" },
+        { name: "Ayımqul Pirnazarov", cat: "literature", letter: "A", bio: "1934-2003. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ayımqul_Pirnazarov", image: "" },
+        { name: "Ayapbergen Seytekov", cat: "literature", letter: "A", bio: "1948-1980. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ayapbergen_Seytekov", image: "" },
+        { name: "Aytbay Bekimbetov", cat: "literature", letter: "A", bio: "1919-1979. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Aytbay_Bekimbetov", image: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Aytbay_Bekimbetov.jpg" },
+        { name: "Ábdimurat Atajanov", cat: "literature", letter: "Á", bio: "1938-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Ábdimurat_Atajanov", image: "" },
+        { name: "Ábdiqádir Qayıpov", cat: "literature", letter: "Á", bio: "1963-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ábdiqádir_Qayıpov", image: "" },
+        { name: "Ábdirazaq Seytjanov", cat: "literature", letter: "Á", bio: "1936-2006. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ábdirazaq_Seytjanov", image: "" },
+        { name: "Ábilqasım Ótepbergenov", cat: "literature", letter: "Á", bio: "1951-. Poeziya, proza, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Ábilqasım_Ótepbergenov", image: "" },
+        { name: "Ábitay Turımbetov", cat: "literature", letter: "Á", bio: "1912-1972. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ábitay_Turımbetov", image: "" },
+        { name: "Ádenbay Tájimuratov", cat: "literature", letter: "Á", bio: "1930-1992. Poeziya, proza, folklorist.", wiki: "https://kaa.wikipedia.org/wiki/Ádenbay_Tájimuratov", image: "" },
+        { name: "Ádilbay Qojıqbaev", cat: "literature", letter: "Á", bio: "1934-2005. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ádilbay_Qojıqbaev", image: "" },
+        { name: "Ájiniyaz Tájibaev", cat: "literature", letter: "Á", bio: "1941-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ájiniyaz_Tájibaev", image: "" },
+        { name: "Álibek Kóbentaev", cat: "literature", letter: "Á", bio: "1950-2007. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Álibek_Kóbentaev", image: "" },
+        { name: "Ámet Shamuratov", cat: "literature", letter: "Á", bio: "1912-1953. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Ámet_Shamuratov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Ámet_Shamuratov.jpg" },
+        { name: "Árepbay Xalmuratov", cat: "literature", letter: "Á", bio: "1947-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Árepbay_Xalmuratov", image: "" },
+        { name: "Áwezxan Aytniyazov", cat: "literature", letter: "Á", bio: "1938-. ", wiki: "https://kaa.wikipedia.org/wiki/Áwezxan_Aytniyazov", image: "" },
+        { name: "Babash Ismaylov", cat: "literature", letter: "B", bio: "1926-1985. Poeziya, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Babash_Ismaylov", image: "" },
+        { name: "Baekesh Qálimbetov", cat: "literature", letter: "B", bio: "1934-. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Baekesh_Qálimbetov", image: "" },
+        { name: "Baxtıyar Genjemuratov", cat: "literature", letter: "B", bio: "1959-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Baxtiyar_Genjemuratov", image: "" },
+        { name: "Baxıtlı Sarıbaev", cat: "literature", letter: "B", bio: "Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Baxıtlı_Sarıbaev", image: "" },
+        { name: "Bazarbay Joldasbaev", cat: "literature", letter: "B", bio: "1997-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Bazarbay_Joldasbaev", image: "" },
+        { name: "Bazarbay Seytaev", cat: "literature", letter: "B", bio: "1957-2009. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Bazarbay_Seytaev", image: "" },
+        { name: "Bazargúl Bekniyazova", cat: "literature", letter: "B", bio: "1916-1995. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Bazargúl_Bekniyazova", image: "" },
+        { name: "Beknazar Ernazarov", cat: "literature", letter: "B", bio: "1954-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Beknazar_Ernazarov", image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Beknazar_Ernazarov.jpg" },
+        { name: "Biybiaysha Aymuxammedova", cat: "literature", letter: "B", bio: "1953-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Biybiaysha_Aymuxammedova", image: "" },
+        { name: "Dáli Nazbergenov", cat: "literature", letter: "D", bio: "1913-1942. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Dáli_Nazbergenov", image: "" },
+        { name: "Dániyar Belasarov", cat: "literature", letter: "D", bio: "1952-. Proza, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Dániyar_Belasarov", image: "" },
+        { name: "Dáwlen Aytmuratov", cat: "literature", letter: "D", bio: "1933-. Poeziya, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Dáwlen_Aytmuratov", image: "" },
+        { name: "Dáwletbiyke Sherniyazova", cat: "literature", letter: "D", bio: "1952-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Dáwletbiyke_Sherniyazova", image: "" },
+        { name: "Dáwletiyar Qasımov", cat: "literature", letter: "D", bio: "1904-1973. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Dáwletiyar_Qasımov", image: "" },
+        { name: "Dilnoza Matkarimova", cat: "literature", letter: "D", bio: "1986-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Dilnoza_Matkarimova", image: "" },
+        { name: "Esbergen Ótepbergenli", cat: "literature", letter: "E", bio: "1944-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Esbergen_Ótepbergenli", image: "" },
+        { name: "Evgeniy Emelyanov", cat: "literature", letter: "E", bio: "1937-1983. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Evgeniy_Emelyanov", image: "" },
+        { name: "Genjemurat Esemuratov", cat: "literature", letter: "G", bio: "1932-2007. Poeziya, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Genjemurat_Esemuratov", image: "" },
+        { name: "Gúlayım Tursınova", cat: "literature", letter: "G", bio: "1954-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Gúlayım_Tursınova", image: "" },
+        { name: "Gúlaysha Esemuratova", cat: "literature", letter: "G", bio: "1930-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Gúlaysha_Esemuratova", image: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gúlaysha_Esemuratova.jpg" },
+        { name: "Gúlchexra Raximova", cat: "literature", letter: "G", bio: "1952-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Gúlchexra_Raximova", image: "" },
+        { name: "Gúlistan Dáwletova", cat: "literature", letter: "G", bio: "1959-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Gúlistan_Dáwletova", image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gúlistan_Dáwletova.jpg" },
+        { name: "Gúlistan Matyaqubova", cat: "literature", letter: "G", bio: "1948-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Gulistan_Annaklıcheva", image: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gúlistan_Matyaqubova.jpg" },
+        { name: "Gúlistan Shamuratova", cat: "literature", letter: "G", bio: "1937-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Gúlistan_Shamuratova", image: "" },
+        { name: "Gúljáhán Zaytova", cat: "literature", letter: "G", bio: "1961-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Gúljáhán_Zaytova", image: "" },
+        { name: "Gúlnara Ibragimova", cat: "literature", letter: "G", bio: "1962-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Gúlnara_Ibragimova", image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Gúlnara_Ibragimova.jpg" },
+        { name: "Gúlnara Nurlepesova", cat: "literature", letter: "G", bio: "1961-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Gúlnara_Nurlepesova", image: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Gúlnara_Nurlepesova.jpg" },
+        { name: "Ǵalım Seytnazarov", cat: "literature", letter: "Ǵ", bio: "1927-1994. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Ǵalım_Seytnazarov", image: "https://upload.wikimedia.org/wikipedia/commons/5/52/Galim_Seytnazarov.jpg" },
+        { name: "Ǵayıp Yaqubov", cat: "literature", letter: "Ǵ", bio: "1937-. Poeziya, awdarmashı.", wiki: "https://kaa.wikipedia.org/wiki/Ǵayıp_Yaqubov", image: "" },
+        { name: "Hayıtbay Abdusadıqov", cat: "literature", letter: "H", bio: "1957-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Hayıtbay_Abdusadıqov", image: "" },
+        { name: "Hikmetulla Ayımbetov", cat: "literature", letter: "H", bio: "1948-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Hikmetulla_Ayımbetov", image: "" },
+        { name: "Húrliman Ótemuratova", cat: "literature", letter: "H", bio: "1965-. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Húrliman_Ótemuratova", image: "" },
+        { name: "Húsniddin Hamidov", cat: "literature", letter: "H", bio: "1935-2019. Proza, ádebiyatshı, tilshi.", wiki: "https://kaa.wikipedia.org/wiki/Húsniddin_Hamidov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Húsniddin_Hamidov.jpg" },
+        { name: "Ibrayım Ótewliev", cat: "literature", letter: "I", bio: "1955-2011. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ibrayım_Ótewliev", image: "" },
+        { name: "Ibrayım Yusupov", cat: "literature", letter: "I", bio: "1929-2008. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ibrayım_Yusupov", image: "https://upload.wikimedia.org/wikipedia/commons/d/df/Ibrayım_Yusupov.jpg" },
+        { name: "Ismayıl Qurbanbaev", cat: "literature", letter: "I", bio: "1929-2008. Poeziya, proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ismayıl_Qurbanbaev", image: "" },
+        { name: "Ismayıl Saǵitov", cat: "literature", letter: "I", bio: "1908-1993. Folklorist, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ismayıl_Saǵitov", image: "https://upload.wikimedia.org/wikipedia/commons/f/fe/Ismayıl_Saǵitov.jpg" },
+        { name: "Ivan Mayorov", cat: "literature", letter: "I", bio: "1914-1970. Awdarmashı.", wiki: "https://kaa.wikipedia.org/wiki/Ivan_Mayorov", image: "" },
+        { name: "Izbasar Fazılov", cat: "literature", letter: "I", bio: "1909-1961. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Izbasar_Fazılov", image: "" },
+        { name: "Jalǵasbay Xoshniyazov", cat: "literature", letter: "J", bio: "1947-2002. Poeziya, folklorist.", wiki: "https://kaa.wikipedia.org/wiki/Jalǵasbay_Xoshniyazov", image: "" },
+        { name: "Jańabay Narımbetov", cat: "literature", letter: "J", bio: "1937-2003. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Jańabay_Narımbetov", image: "" },
+        { name: "Jańabay Saparov", cat: "literature", letter: "J", bio: "1919-2002. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Jańabay_Saparov", image: "" },
+        { name: "Jiyenbay Izbasqanov", cat: "literature", letter: "J", bio: "1949-2023. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Jiyenbay_Izbasqanov", image: "https://upload.wikimedia.org/wikipedia/commons/2/23/Jiyenbay_Izbasqanov.jpg" },
+        { name: "Joldas Seytnazarov", cat: "literature", letter: "J", bio: "1918-1982. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Joldas_Seytnazarov", image: "" },
+        { name: "Joldasbay Dilmuratov", cat: "literature", letter: "J", bio: "1928-2000. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Joldasbay_Dilmuratov", image: "" },
+        { name: "Joldasbay Tájetdinov", cat: "literature", letter: "J", bio: "1956-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Joldasbay_Tájetdinov", image: "" },
+        { name: "Jolmurza Aymurzaev", cat: "literature", letter: "J", bio: "1910-1996. Poeziya, proza, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Jolmurza_Aymurzaev", image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Jolmurza_Aymurzaev.jpg" },
+        { name: "Jubatqan Muratbaev", cat: "literature", letter: "J", bio: "1939-2002. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Jubatqan_Muratbaev", image: "" },
+        { name: "Jumaniyaz Óteniyazov", cat: "literature", letter: "J", bio: "1959-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Jumaniyaz_Óteniyazov", image: "https://upload.wikimedia.org/wikipedia/commons/9/91/Jumaniyaz_Óteniyazov.jpg" },
+        { name: "Kamal Mámbetov", cat: "literature", letter: "K", bio: "1940-2001. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Kamal_Mámbetov", image: "https://upload.wikimedia.org/wikipedia/commons/3/30/М_Камал-215x300.jpg" },
+        { name: "Kamal Xudaybergenov", cat: "literature", letter: "K", bio: "1940-1982. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Kamal_Xudaybergenov", image: "" },
+        { name: "Karamatdin Sultanov", cat: "literature", letter: "K", bio: "1924-1989. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Karamatdin_Sultanov", image: "https://upload.wikimedia.org/wikipedia/commons/2/25/Karamatdin_Sultanov.jpg" },
+        { name: "Karimbay Qurambaev", cat: "literature", letter: "K", bio: "1942-. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Karimbay_Qurambaev", image: "" },
+        { name: "Keńesbay Karimov", cat: "literature", letter: "K", bio: "1948-. Proza, poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Keńesbay_Karimov", image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Keńesbay_Karimov.jpg" },
+        { name: "Keńesbay Raxmanov", cat: "literature", letter: "K", bio: "1942-2004. Poeziya, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Kenesbay_Raxmanov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kenesbay_Raxmanov.jpg" },
+        { name: "Keńesbay Reymov", cat: "literature", letter: "K", bio: "1958-2024. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Keńesbay_Reymov", image: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Keńesbay_Reymov.jpg" },
+        { name: "Kóbeysin Ernazarov", cat: "literature", letter: "K", bio: "1944-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Kóbeysin_Ernazarov", image: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Kóbeysin_Ernazarov.jpeg" },
+        { name: "Mansur Axmedov", cat: "literature", letter: "M", bio: "1962-2004. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Mansur_Axmedov", image: "" },
+        { name: "Marat Qarabaev", cat: "literature", letter: "M", bio: "1934-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Marat_Qarabaev", image: "" },
+        { name: "Marat Nurmuxammedov", cat: "literature", letter: "M", bio: "1930-1986. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Marat_Nurmuxammedov", image: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Marat_Nurmuxammedov.jpg" },
+        { name: "Marat Tawmuratov", cat: "literature", letter: "M", bio: "1959-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Marat_Tawmuratov", image: "" },
+        { name: "Mariya Bekbergenova", cat: "literature", letter: "M", bio: "1953-. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Mariya_Bekbergenova", image: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Mariya_Bekbergenova.jpg" },
+        { name: "Maten Seytniyazov", cat: "literature", letter: "M", bio: "1934-2006. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Maten_Seytniyazov", image: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Maten_Seytniyazov.jpg" },
+        { name: "Mátibay Berdiev", cat: "literature", letter: "M", bio: "1951-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Mátibay_Berdiev", image: "" },
+        { name: "Máryam Qasımova", cat: "literature", letter: "M", bio: "1917-1976. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Máryam_Qasımova", image: "" },
+        { name: "Mámbetalı Qayıpov", cat: "literature", letter: "M", bio: "1944-2009. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Mámbetalı_Qayıpov", image: "" },
+        { name: "Minaj Mátsapaev", cat: "literature", letter: "M", bio: "1905-1977. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Minaj_Mátsapaev", image: "" },
+        { name: "Minayxan Jumanazarova", cat: "literature", letter: "M", bio: "1957-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Minayxan_Jumanazarova", image: "" },
+        { name: "Mırzaǵaliy Dáribaev", cat: "literature", letter: "M", bio: "1909-1942. Poeziya, proza, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Mırzaǵaliy_Dáribaev", image: "" },
+        { name: "Munavvara Yusupova", cat: "literature", letter: "M", bio: "1958-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Munavvara_Yusupova", image: "" },
+        { name: "Muratbay Nızanov", cat: "literature", letter: "M", bio: "1951-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Muratbay_Nızanov", image: "" },
+        { name: "Nábiyra Tóreshova", cat: "literature", letter: "N", bio: "1953-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Nábiyra_Tóreshova", image: "" },
+        { name: "Nájim Dáwqaraev", cat: "literature", letter: "N", bio: "1905-1953. Proza, dramaturgiya, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Nájim_Dáwqaraev", image: "" },
+        { name: "Naǵıyma Jańabaeva", cat: "literature", letter: "N", bio: "1963-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Naǵıyma_Jańabaeva", image: "" },
+        { name: "Nawrız Japaqov", cat: "literature", letter: "N", bio: "1914-1975. Poeziya, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Nawrız_Japaqov", image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Nawrız_Japaqov.jpg" },
+        { name: "Nazira Mátyaqubova", cat: "literature", letter: "N", bio: "1968-. Poeziya, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Nazira_Mátyaqubova", image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Nazira_Mátyaqubova.jpg" },
+        { name: "Nurlıbay Dáwletbaev", cat: "literature", letter: "N", bio: "1954-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Nurlıbay_Dáwletbaev", image: "https://upload.wikimedia.org/wikipedia/commons/a/af/Nurlıbay_Dáwletbaev.jpg" },
+        { name: "Nurman Musaev", cat: "literature", letter: "N", bio: "1950-2006. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Nurman_Musaev", image: "" },
+        { name: "Nurmuhammed Ámetov", cat: "literature", letter: "N", bio: "1942-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Nurmuhammed_Ámetov", image: "" },
+        { name: "Orazbay Ábdiraxmanov", cat: "literature", letter: "O", bio: "1949-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Orazbay_Ábdiraxmanov", image: "" },
+        { name: "Orazbay Sátbaev", cat: "literature", letter: "O", bio: "1955-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Orazbay_Sátbaev", image: "" },
+        { name: "Orazaq Bekbawlov", cat: "literature", letter: "O", bio: "1929-1993. Proza, ádebiyatshı, tilshi.", wiki: "https://kaa.wikipedia.org/wiki/Orazaq_Bekbawlov", image: "" },
+        { name: "Orınbek Kojurov", cat: "literature", letter: "O", bio: "1910-1954. Ádebiyatshı, awdarmashı.", wiki: "https://kaa.wikipedia.org/wiki/Orınbek_Kojurov", image: "" },
+        { name: "Ómirbay Embergenov", cat: "literature", letter: "Ó", bio: "1942-2020. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Ómirbay_Embergenov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ómirbay_Embergenov.jpg" },
+        { name: "Ómirbay Ótewliev", cat: "literature", letter: "Ó", bio: "1954-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Ómirbay_Ótewliev", image: "" },
+        { name: "Óserbay Xojaniyazov", cat: "literature", letter: "Ó", bio: "1926-1977. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Óserbay_Xojaniyazov", image: "" },
+        { name: "Ótebay Sársenbaev", cat: "literature", letter: "Ó", bio: "1951-2011. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ótebay_Sársenbaev", image: "" },
+        { name: "Ótegen Ayjanov", cat: "literature", letter: "Ó", bio: "1925-1960. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Ótegen_Ayjanov", image: "" },
+        { name: "Pátiyma Mırzabaeva", cat: "literature", letter: "P", bio: "1963-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Pátiyma_Mırzabaeva", image: "" },
+        { name: "Perdebay Nurjanov", cat: "literature", letter: "P", bio: "1963-. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Perdebay_Nurjanov", image: "" },
+        { name: "Pirlepes Tilegenov", cat: "literature", letter: "P", bio: "1918-1990. Dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Pirlepes_Tilegenov", image: "" },
+        { name: "Qabıl Maqsetov", cat: "literature", letter: "Q", bio: "1929-2002. Ádebiyatshı, folklorist.", wiki: "https://kaa.wikipedia.org/wiki/Qabıl_Maqsetov", image: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Qabıl_Maqsetov.jpg" },
+        { name: "Qallı Ayımbetov", cat: "literature", letter: "Q", bio: "1908-1973. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Qallı_Ayımbetov", image: "https://upload.wikimedia.org/wikipedia/commons/1/11/Qalliay.jpg" },
+        { name: "Qállibek Begjanov", cat: "literature", letter: "Q", bio: "1931-2004. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qállibek_Begjanov", image: "" },
+        { name: "Qalıy Jumaniyazov", cat: "literature", letter: "Q", bio: "1924-2004. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qalıy_Jumaniyazov", image: "" },
+        { name: "Qalımbet Sultanov", cat: "literature", letter: "Q", bio: "1932-2001. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Qalımbet_Sultanov", image: "" },
+        { name: "Qarmıs Dosanov", cat: "literature", letter: "Q", bio: "1922-1990. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Qarmıs_Dosanov", image: "" },
+        { name: "Qasım Áwezov", cat: "literature", letter: "Q", bio: "1897-1938. Poeziya, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Qasım_Áwezov", image: "https://upload.wikimedia.org/wikipedia/commons/1/19/Qasım_Áwezov.jpg" },
+        { name: "Qaybulla Erniyazov", cat: "literature", letter: "Q", bio: "1938-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qaybulla_Erniyazov", image: "" },
+        { name: "Qazaqbay Ámetov", cat: "literature", letter: "Q", bio: "1941-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qazaqbay_Ámetov", image: "" },
+        { name: "Qıpshaqbay Mátmuratov", cat: "literature", letter: "Q", bio: "1947-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qıpshaqbay_Mátmuratov", image: "" },
+        { name: "Qonısbay Kamalov", cat: "literature", letter: "Q", bio: "1939-2001. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Qonısbay_Kamalov", image: "" },
+        { name: "Qurbanbiyke Yunusova", cat: "literature", letter: "Q", bio: "1959-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Qurbanbiyke_Yunusova", image: "" },
+        { name: "Quwanıshbay Orazımbetov", cat: "literature", letter: "Q", bio: "1962-. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Quwanıshbay_Orazımbetov", image: "" },
+        { name: "Raxim Májiytov", cat: "literature", letter: "R", bio: "1903-1977. Awdarmashı.", wiki: "https://kaa.wikipedia.org/wiki/Raxim_Májiytov", image: "" },
+        { name: "Raxman Aytmuratov", cat: "literature", letter: "R", bio: "1945-2005. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Raxman_Aytmuratov", image: "" },
+        { name: "Rawaj Otarbaev", cat: "literature", letter: "R", bio: "1980-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Rawaj_Otarbaev", image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Rawaj_Otarbaev.jpg" },
+        { name: "Sadıq Nurımbetov", cat: "literature", letter: "S", bio: "1900-1972. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Sadıq_Nurımbetov", image: "" },
+        { name: "Saǵıydulla Abbazov", cat: "literature", letter: "S", bio: "1930-1990. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Saǵıydulla_Abbazov", image: "" },
+        { name: "Saǵın Ziyawov", cat: "literature", letter: "S", bio: "1941-2007. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Saǵın_Ziyawov", image: "" },
+        { name: "Saǵınbay Ibragimov", cat: "literature", letter: "S", bio: "1956-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Saǵınbay_Ibragimov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Saǵınbay_Ibragimov.jpg" },
+        { name: "Saǵındıq Embergenov", cat: "literature", letter: "S", bio: "1952-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Saǵındıq_Embergenov", image: "" },
+        { name: "Saǵındıq Niyetullaev", cat: "literature", letter: "S", bio: "1948-2014. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Saǵındıq_Niyetullaev", image: "" },
+        { name: "Salıy Sadıqov", cat: "literature", letter: "S", bio: "1941-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Salıy_Sadıqov", image: "" },
+        { name: "Sapar Xojaniyazov", cat: "literature", letter: "S", bio: "1910-1983. Proza, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Sapar_Xojaniyazov", image: "" },
+        { name: "Saparbay Saliev", cat: "literature", letter: "S", bio: "1933-. Proza, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Saparbay_Saliev", image: "" },
+        { name: "Sarıgúl Bahadırova", cat: "literature", letter: "S", bio: "1944-. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Sarıgúl_Bahadırova", image: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sarıgúl_Bahadırova.jpg" },
+        { name: "Saxipjamal Sırǵabaeva", cat: "literature", letter: "S", bio: "Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Saxipjamal_Sırǵabaeva", image: "" },
+        { name: "Saylawbay Jumaǵulov", cat: "literature", letter: "S", bio: "1951-. Proza, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Saylawbay_Jumaǵulov", image: "" },
+        { name: "Sádirbay Ismaylov", cat: "literature", letter: "S", bio: "1956-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Sádirbay_Ismaylov", image: "" },
+        { name: "Sádirbay Máwlenov", cat: "literature", letter: "S", bio: "1919-1942. Ádebiyat úlgilerin jıynawshı.", wiki: "https://kaa.wikipedia.org/wiki/Sádirbay_Máwlenov", image: "" },
+        { name: "Sársen Qurbaniyazov", cat: "literature", letter: "S", bio: "1918-1942. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Sársen_Qurbaniyazov", image: "" },
+        { name: "Seydabulla Pirjanov", cat: "literature", letter: "S", bio: "1940-1997. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Seydabulla_Pirjanov", image: "" },
+        { name: "Srajatdin Axmetov", cat: "literature", letter: "S", bio: "1928-1996. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Srajatdin_Axmetov", image: "" },
+        { name: "Sultamurat Allayarov", cat: "literature", letter: "S", bio: "1936-1996. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Sultamurat_Allayarov", image: "" },
+        { name: "Shámshet Xojaniyazov", cat: "literature", letter: "S", bio: "1918-1942. Folklor jıynawshı.", wiki: "https://kaa.wikipedia.org/wiki/Shámshet_Xojaniyazov", image: "" },
+        { name: "Shárigúl Payzullaeva", cat: "literature", letter: "S", bio: "1962-. Publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Shárigúl_Payzullaeva", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Shárigúl_Payzullaeva.jpg" },
+        { name: "Sharapatdin Ayapov", cat: "literature", letter: "S", bio: "1954-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Sharapatdin_Ayapov", image: "" },
+        { name: "Shawdırbay Seytov", cat: "literature", letter: "S", bio: "1937-1996. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Shawdırbay_Seytov", image: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Shawdırbay_Seytov.jpg" },
+        { name: "Shiyrin Atamuratova", cat: "literature", letter: "S", bio: "1949-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Shiyrin_Atamuratova", image: "" },
+        { name: "Tabısqan Qanaatov", cat: "literature", letter: "T", bio: "1972-. Folklorist.", wiki: "https://kaa.wikipedia.org/wiki/Tabısqan_Qanaatov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tabısqan_Qanaatov.jpg" },
+        { name: "Tájetdin Seytjanov", cat: "literature", letter: "T", bio: "1924-1998. Poeziya, dramaturgiya.", wiki: "https://kaa.wikipedia.org/wiki/Tájetdin_Seytjanov", image: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Tájetdin_Seytjanov.jpg" },
+        { name: "Tájiaxmet Seytmamutov", cat: "literature", letter: "T", bio: "1905-1971. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Tájiaxmet_Seytmamutov", image: "" },
+        { name: "Tashkenbay Xalmuratov", cat: "literature", letter: "T", bio: "1940-. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Tashkenbay_Xalmuratov", image: "" },
+        { name: "Teńelbay Sársenbaev", cat: "literature", letter: "T", bio: "1940-2005. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Teńelbay_Sársenbaev", image: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Teńelbay_Sársenbaev.jpg" },
+        { name: "Tilewbergen Jumamuratov", cat: "literature", letter: "T", bio: "1915-1990. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Tilewbergen_Jumamuratov", image: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Tilewbergen_Jumamuratov.jpg" },
+        { name: "Tólepbergen Mátmuratov", cat: "literature", letter: "T", bio: "1939-1984. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Tólepbergen_Mátmuratov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tolepbergen_Matmuratov.jpg" },
+        { name: "Tólepbergen Qayıpbergenov", cat: "literature", letter: "T", bio: "1929-2010. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Tólepbergen_Qayıpbergenov", image: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Tólepbergen_Qayıpbergenov.jpg" },
+        { name: "Tolıbay Qabulov", cat: "literature", letter: "T", bio: "1939-2006. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Tolıbay_Qabulov", image: "" },
+        { name: "Tóresh Allanazarov", cat: "literature", letter: "T", bio: "1916-2000. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Tóresh_Allanazarov", image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Tóresh_Allanazarov.jpg" },
+        { name: "Turdıbay Mámbetniyazov", cat: "literature", letter: "T", bio: "1933-. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Turdıbay_Mámbetniyazov", image: "" },
+        { name: "Turdımurat Nájimov", cat: "literature", letter: "T", bio: "1914-1988. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Turdımurat_Nájimov", image: "" },
+        { name: "Turǵanbay Jumabaev", cat: "literature", letter: "T", bio: "1947-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Turǵanbay_Jumabaev", image: "" },
+        { name: "Tursımurat Eshanov", cat: "literature", letter: "T", bio: "1946-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Tursımurat_Eshanov", image: "" },
+        { name: "Túrkmenbay Jiyemuratov", cat: "literature", letter: "T", bio: "1953-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Túrkmenbay_Jiyemuratov", image: "https://upload.wikimedia.org/wikipedia/commons/5/52/Túrkmenbay_Jiyemuratov.jpg" },
+        { name: "Uǵıljan Nurıllaeva", cat: "literature", letter: "U", bio: "1959-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Uǵıljan_Nurıllaeva", image: "" },
+        { name: "Ulmámbet Xojanazarov", cat: "literature", letter: "U", bio: "1938-2021. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Ulmámbet_Xojanazarov", image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ulmámbet_Xojanazarov.jpg" },
+        { name: "Uzaqbay Pirjanov", cat: "literature", letter: "U", bio: "1937-. Poeziya, proza, awdarma.", wiki: "https://kaa.wikipedia.org/wiki/Uzaqbay_Pirjanov", image: "" },
+        { name: "Xalila Dáwletnazarov", cat: "literature", letter: "X", bio: "1952-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Xalila_Dáwletnazarov", image: "" },
+        { name: "Xalmurat Saparov", cat: "literature", letter: "X", bio: "1932-2009. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Xalmurat_Saparov", image: "https://upload.wikimedia.org/wikipedia/commons/3/30/Xalmurat_Saparov.jpg" },
+        { name: "Xojabek Seytov", cat: "literature", letter: "X", bio: "1917-2001. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Xojabek_Seytov", image: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Xojabek_Seytov.jpg" },
+        { name: "Xojamurat Turımbetov", cat: "literature", letter: "X", bio: "1922-1968. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Xojamurat_Turımbetov", image: "" },
+        { name: "Yangibay Qoshqarov", cat: "literature", letter: "Y", bio: "1958-. Poeziya, publicistika.", wiki: "https://kaa.wikipedia.org/wiki/Yangibay_Qoshqarov", image: "" },
+        { name: "Yaqıpbay Ájimov", cat: "literature", letter: "Y", bio: "1955-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Yaqıpbay_Ájimov", image: "" },
+        { name: "Yuriy Leontichev", cat: "literature", letter: "Y", bio: "1926-2006. Proza.", wiki: "https://kaa.wikipedia.org/wiki/Yuriy_Leontichev", image: "" },
+        { name: "Zaytuna Nasrullaev", cat: "literature", letter: "Z", bio: "1929-1988. Ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Zaytuna_Nasrullaev", image: "" },
+        { name: "Ziyada Bekbergenova", cat: "literature", letter: "Z", bio: "1968-. Proza, ádebiyatshı.", wiki: "https://kaa.wikipedia.org/wiki/Ziyada_Bekbergenova", image: "" },
+        { name: "Zubayda Ishmanova", cat: "literature", letter: "Z", bio: "1949-. Poeziya, proza.", wiki: "https://kaa.wikipedia.org/wiki/Zubayda_Ishmanova", image: "" },
+        { name: "Zuxra Yangibaeva", cat: "literature", letter: "Z", bio: "1956-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Zuxra_Yangibaeva", image: "" },
+        { name: "Zulayxa Nurmetova", cat: "literature", letter: "Z", bio: "1950-. Poeziya.", wiki: "https://kaa.wikipedia.org/wiki/Zulayxa_Nurmetova", image: "" }
     ];
 
     const alphabet = "AÁBCDEFGHÍIJKLMNOPQRSTUVWXYZ".split("");
@@ -110,7 +264,6 @@
     const container = document.getElementById('people-container');
     const searchInput = document.getElementById('search-input');
 
-    // Alfavit panelin jaratıw
     alphabet.forEach(l => {
         const span = document.createElement('span');
         span.className = 'letter';
@@ -119,62 +272,52 @@
         alphabetDiv.appendChild(span);
     });
 
-    // Adamlardı ekranda kórsetiw
     function renderPeople(list) {
         container.innerHTML = '';
-        
         if (list.length === 0) {
-            container.innerHTML = '<div class="no-results"><i class="fas fa-search" style="font-size:30px; margin-bottom:10px; color:#ddd;"></i><br>Tilekke qarsı, maǵlıwmat tabılmadı.</div>';
+            container.innerHTML = '<div class="no-results">Keshirińiz, maǵlıwmat tabılmadı.</div>';
             return;
         }
 
         list.forEach(p => {
+            let avatarContent = p.image ? `<img src="${p.image}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">` : `<i class="fas fa-user"></i>`;
+            
             container.innerHTML += `
                 <div class="person-card">
-                    <div class="avatar"><i class="fas fa-user"></i></div>
+                    <div class="avatar">${avatarContent}</div>
                     <div class="info">
                         <h3>${p.name}</h3>
                         <p>${p.bio}</p>
-                        ${p.wiki ? 
-                            `<a href="${p.wiki}" target="_blank" class="btn-wiki"><i class="fab fa-wikipedia-w"></i> Wikipedia</a>` : 
-                            `<a href="#" class="btn-wiki btn-missing"><i class="fas fa-edit"></i> Maqala jazıw kerek</a>`}
+                        ${p.wiki ? `<a href="${p.wiki}" target="_blank" class="btn-wiki"><i class="fab fa-wikipedia-w"></i> Wikipedia-da oqıw</a>` : `<a href="#" class="btn-wiki btn-missing"><i class="fas fa-edit"></i> Maqala jazıw</a>`}
                     </div>
                 </div>
             `;
         });
     }
 
-    // Izlew (Search) funksiyası
     searchInput.addEventListener('input', function(e) {
         const term = e.target.value.toLowerCase();
-        
-        // Eger izlewge tekst jazılsa, kategoriyalar hám alfavit aktivligin óshiremiz
-        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-        document.querySelectorAll('.letter').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.cat-card, .letter').forEach(el => el.classList.remove('active'));
         if(term === "") document.querySelector('[data-cat="all"]').classList.add('active');
-
         const filtered = people.filter(p => p.name.toLowerCase().includes(term) || p.bio.toLowerCase().includes(term));
         renderPeople(filtered);
     });
 
-    // Alfavit boyınsha filtr
     function filterByLetter(l, element) {
-        document.querySelectorAll('.letter').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.letter, .cat-card').forEach(el => el.classList.remove('active'));
         element.classList.add('active');
-        searchInput.value = ''; // Izlew qutısın tazalaymız
+        searchInput.value = '';
         
+        // Házir tek ádebiyat bazası bar bolǵanlıqtan, tuwrıdan-tuwrı hárippen izleydi
         const filtered = people.filter(p => p.letter === l);
         renderPeople(filtered);
     }
 
-    // Kategoriyalar boyınsha filtr
     document.querySelectorAll('.cat-card').forEach(card => {
         card.onclick = function() {
-            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.letter').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.cat-card, .letter').forEach(el => el.classList.remove('active'));
             this.classList.add('active');
-            searchInput.value = ''; // Izlew qutısın tazalaymız
+            searchInput.value = '';
             
             const cat = this.getAttribute('data-cat');
             const filtered = cat === 'all' ? people : people.filter(p => p.cat === cat);
@@ -182,7 +325,7 @@
         };
     });
 
-    // Baslanǵısh dizimdi júklew
+    // Baslanǵısh jaǵdayda tek Ádebiyat kategoriyasın (yamasa hámmesin) kórsetiw
     renderPeople(people);
 </script>
 
