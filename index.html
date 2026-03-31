@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qaraqalpaqstanlılar — Tulǵalar enciklopediyası</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <style>
+        :root {
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --accent: #0984e3;
+            --bg-body: #ffffff;
+            --bg-card: #f9f9f9;
+            --wiki-color: #00b894;
+        }
+
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg-body); color: var(--text-dark); margin: 0; line-height: 1.6; }
+        
+        header { padding: 50px 20px; text-align: center; border-bottom: 1px solid #eee; background: #fafafa; }
+        header h1 { font-size: 36px; font-weight: 800; margin: 0; letter-spacing: -1px; color: var(--accent); }
+        header p { color: var(--text-light); font-size: 16px; margin-top: 10px; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+
+        /* Izlew (Search) Bólimi */
+        .search-container { max-width: 600px; margin: -25px auto 40px; position: relative; }
+        .search-container input { width: 100%; padding: 16px 20px 16px 50px; border-radius: 30px; border: 1px solid #e0e0e0; font-size: 16px; outline: none; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: all 0.3s; box-sizing: border-box; }
+        .search-container input:focus { border-color: var(--accent); box-shadow: 0 5px 20px rgba(9, 132, 227, 0.2); }
+        .search-container i { position: absolute; left: 20px; top: 18px; color: #aaa; font-size: 18px; }
+
+        /* Kategoriyalar */
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .cat-card { background: var(--bg-card); padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s ease; border: 1px solid transparent; }
+        .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .cat-card i { font-size: 24px; color: var(--accent); margin-bottom: 8px; }
+        .cat-card span { display: block; font-weight: 600; font-size: 13px; }
+        .cat-card.active { background: var(--accent); color: white; }
+        .cat-card.active i { color: white; }
+
+        /* Alfavit Paneli */
+        .alphabet-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; padding: 10px; border-top: 1px solid #eee; padding-top: 25px; }
+        .letter { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #f0f0f0; cursor: pointer; font-size: 14px; font-weight: bold; transition: 0.2s; color: #555; }
+        .letter:hover, .letter.active { background: var(--text-dark); color: white; }
+
+        /* Adamlar Dizimi */
+        .people-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .person-card { display: flex; align-items: center; padding: 15px; background: white; border: 1px solid #eee; border-radius: 12px; transition: 0.3s; }
+        .person-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: #ddd; }
+        .avatar { width: 60px; height: 60px; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 24px; margin-right: 15px; flex-shrink: 0; }
+        .info h3 { margin: 0 0 5px 0; font-size: 16px; color: var(--text-dark); }
+        .info p { margin: 0; color: var(--text-light); font-size: 13px; line-height: 1.4; }
+        
+        .btn-wiki { display: inline-flex; align-items: center; text-decoration: none; color: white; background: var(--wiki-color); padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; margin-top: 8px; transition: 0.2s; }
+        .btn-wiki:hover { opacity: 0.9; }
+        .btn-missing { background: #e17055; }
+
+        /* Maǵlıwmat tabılmasa */
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-light); font-size: 16px; }
+
+        footer { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Qaraqalpaqstanlılar</h1>
+    <p>El tanıǵan tulǵalardıń sanlı maǵlıwmatlar bazası</p>
+</header>
+
+<div class="container">
+    <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Tulǵanıń atın yamasa familiyasın izleń...">
+    </div>
+
+    <div class="category-grid" id="cat-grid">
+        <div class="cat-card active" data-cat="all"><i class="fas fa-users"></i><span>Hámme</span></div>
+        <div class="cat-card" data-cat="literature"><i class="fas fa-pen-nib"></i><span>Ádebiyat</span></div>
+        <div class="cat-card" data-cat="art"><i class="fas fa-palette"></i><span>Mádeniyat</span></div>
+        <div class="cat-card" data-cat="science"><i class="fas fa-flask"></i><span>İlim</span></div>
+        <div class="cat-card" data-cat="sport"><i class="fas fa-medal"></i><span>Sport</span></div>
+        <div class="cat-card" data-cat="history"><i class="fas fa-landmark"></i><span>Tariyx hám Jámiyet</span></div>
+    </div>
+
+    <div class="alphabet-filter" id="alphabet"></div>
+
+    <div class="people-list" id="people-container"></div>
+</div>
+
+<footer>
+    Joybar avtorı: <b>Jańabaev Azizbek</b> | 2026<br>
+    Maǵlıwmatlar <b>Qaraqalpaqsha Wikipedia</b>-nı rawajlandırıw ushın qollanıladı.
+</footer>
+
+<script>
+    // Maǵlıwmatlar bazası (Úlgi)
+    const people = [
+        { name: "Berdaq Ǵárǵabay ulı", cat: "literature", letter: "B", bio: "Xalıq shayırı, qaraqalpaq ádebiyatınıń tiykarshısı.", wiki: "https://kaa.wikipedia.org/wiki/Berdaq" },
+        { name: "İbrayım Yusupov", cat: "literature", letter: "İ", bio: "Ózbekstan hám Qaraqalpaqstan qaharmanı.", wiki: "https://kaa.wikipedia.org/wiki/Ibrayım_Yusupov" },
+        { name: "Tóllepbergen Qayıpbergenov", cat: "literature", letter: "T", bio: "Qaraqalpaqstan xalıq jazıwshısı.", wiki: "" },
+        { name: "Állayar Dosnazarov", cat: "history", letter: "Á", bio: "Mámleketlik ǵayratker, patriot.", wiki: "https://kaa.wikipedia.org/wiki/Állayar_Dosnazarov" },
+        { name: "Igor Savickiy", cat: "art", letter: "I", bio: "Muzey tiykarshısı, súwretshi hám restavrator.", wiki: "https://kaa.wikipedia.org/wiki/Igor_Savitskiy" },
+        { name: "Polat Aytmuratov", cat: "history", letter: "P", bio: "Belgili jámiyetlik isker (qaytıs bolǵan waqtı: 23-yanvar 2024-jıl).", wiki: "" },
+        { name: "Baxıtıyar Nurullaev", cat: "sport", letter: "B", bio: "Sport sheberi, belgili palwan.", wiki: "" }
+    ];
+
+    const alphabet = "AÁBCDEFGHIİJKLMNOPQRSTUVWXY Z".split("");
+    const alphabetDiv = document.getElementById('alphabet');
+    const container = document.getElementById('people-container');
+    const searchInput = document.getElementById('search-input');
+
+    // Alfavit panelin jaratıw
+    alphabet.forEach(l => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.innerText = l;
+        span.onclick = () => filterByLetter(l, span);
+        alphabetDiv.appendChild(span);
+    });
+
+    // Adamlardı ekranda kórsetiw
+    function renderPeople(list) {
+        container.innerHTML = '';
+        
+        if (list.length === 0) {
+            container.innerHTML = '<div class="no-results"><i class="fas fa-search" style="font-size:30px; margin-bottom:10px; color:#ddd;"></i><br>Keshirińiz, maǵlıwmat tabılmadı.</div>';
+            return;
+        }
+
+        list.forEach(p => {
+            container.innerHTML += `
+                <div class="person-card">
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                    <div class="info">
+                        <h3>${p.name}</h3>
+                        <p>${p.bio}</p>
+                        ${p.wiki ? 
+                            `<a href="${p.wiki}" target="_blank" class="btn-wiki"><i class="fab fa-wikipedia-w"></i> Wikipedia</a>` : 
+                            `<a href="#" class="btn-wiki btn-missing"><i class="fas fa-edit"></i> Maqala jazıw kerek</a>`}
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Izlew (Search) funksiyası
+    searchInput.addEventListener('input', function(e) {
+        const term = e.target.value.toLowerCase();
+        
+        // Eger izlewge tekst jazılsa, kategoriyalar hám alfavit aktivligin óshiremiz
+        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.letter').forEach(l => l.classList.remove('active'));
+        if(term === "") document.querySelector('[data-cat="all"]').classList.add('active');
+
+        const filtered = people.filter(p => p.name.toLowerCase().includes(term) || p.bio.toLowerCase().includes(term));
+        renderPeople(filtered);
+    });
+
+    // Alfavit boyınsha filtr
+    function filterByLetter(l, element) {
+        document.querySelectorAll('.letter').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+        element.classList.add('active');
+        searchInput.value = ''; // Izlew qutısın tazalaymız
+        
+        const filtered = people.filter(p => p.letter === l);
+        renderPeople(filtered);
+    }
+
+    // Kategoriyalar boyınsha filtr
+    document.querySelectorAll('.cat-card').forEach(card => {
+        card.onclick = function() {
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.letter').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+            searchInput.value = ''; // Izlew qutısın tazalaymız
+            
+            const cat = this.getAttribute('data-cat');
+            const filtered = cat === 'all' ? people : people.filter(p => p.cat === cat);
+            renderPeople(filtered);
+        };
+    });
+
+    // Baslanǵısh dizimdi júklew
+    renderPeople(people);
+</script>
+
+</body>
+</html>
